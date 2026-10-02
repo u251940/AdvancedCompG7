@@ -28,3 +28,19 @@ build.ninja
 *.xcworkspace/
 *.xcuserdatad/
 *.xcuserstate
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+x64/
+x86/
+Debug/
+Release/
+out/
+
+# OS junk
+.DS_Store
+Thumbs.db
