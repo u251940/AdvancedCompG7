@@ -44,3 +44,8 @@ out/
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Render output
+output.bmp
+*.bmp
+*.exr
