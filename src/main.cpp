@@ -197,8 +197,15 @@ void PaintImage(Film* film)
 
         for (size_t col = 0; col < resX; col++)
         { 
+<<<<<<< Updated upstream
             Vector3D random_color = Vector3D(col/(float)resX, lin/(float)resY, 0);            
             film->setPixelValue(col,lin, random_color);
+=======
+            //CHANGE...()
+            //Vector3D random_color = Vector3D((double)rand() / RAND_MAX, (double)rand() / RAND_MAX, (double)rand() / RAND_MAX);   
+            Vector3D current_color = Vector3D(col /(float) resX, lin / (float) resY, 0); //Using float to avoid int/int
+            film->setPixelValue(col,lin, current_color);
+>>>>>>> Stashed changes
            
         }
     }
@@ -221,7 +228,7 @@ int main()
     
     //First Assignment
     Shader *shader = new IntersectionShader (intersectionColor, bgColor);
-    //Shader *depthshader = new DepthShader (intersectionColor,7.5f, bgColor);
+    Shader *depthshader = new DepthShader (intersectionColor,7.5f, bgColor);
     //(... normal, whitted) ...
 
   
@@ -238,11 +245,11 @@ int main()
     //---------------------------------------------------------------------------
 
     //Paint Image ONLY TASK 1
-    PaintImage(film);
+    //PaintImage(film);
 
     // Launch some rays! TASK 2,3,...   
     auto start = high_resolution_clock::now();
-    //raytrace(cam, shader, film, myScene.objectsList, myScene.LightSourceList);
+    raytrace(cam, shader, film, myScene.objectsList, myScene.LightSourceList);
     auto stop = high_resolution_clock::now();
 
     
