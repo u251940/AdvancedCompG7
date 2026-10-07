@@ -197,15 +197,12 @@ void PaintImage(Film* film)
 
         for (size_t col = 0; col < resX; col++)
         { 
-<<<<<<< Updated upstream
             Vector3D random_color = Vector3D(col/(float)resX, lin/(float)resY, 0);            
             film->setPixelValue(col,lin, random_color);
-=======
             //CHANGE...()
             //Vector3D random_color = Vector3D((double)rand() / RAND_MAX, (double)rand() / RAND_MAX, (double)rand() / RAND_MAX);   
             Vector3D current_color = Vector3D(col /(float) resX, lin / (float) resY, 0); //Using float to avoid int/int
             film->setPixelValue(col,lin, current_color);
->>>>>>> Stashed changes
            
         }
     }
@@ -227,10 +224,11 @@ int main()
     Vector3D intersectionColor(1,0,0);
     
     //First Assignment
-    Shader *shader = new IntersectionShader (intersectionColor, bgColor);
+    Shader *intersectionshader = new IntersectionShader (intersectionColor, bgColor);
     Shader *depthshader = new DepthShader (intersectionColor,7.5f, bgColor);
     //(... normal, whitted) ...
 
+    Shader* shader = depthshader; //Current shader to be used within main()
   
 
     // Build the scene---------------------------------------------------------

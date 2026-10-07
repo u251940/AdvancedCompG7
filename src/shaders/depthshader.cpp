@@ -14,9 +14,17 @@ Vector3D DepthShader::computeColor(const Ray &r, const std::vector<Shape*> &objL
 {
     //(FILL..)
 
-    //if..
+    Intersection its;
+    //Even though this is an empty class, it will be modified within getClosestIntersection()
 
-    //else...
+    if (Utils::getClosestIntersection(r, objList, its)) {
+        Vector3D intersection_pos = its.itsPoint; // Get intersection point
+        Vector3D camera_origin = r.o; // The camera is the origin of the ray
 
-    return color;
+        float distance = (r.o - intersection_pos).length(); //Normalize
+
+        return Vector3D(0,1.0 - distance/10.0, 0.0); //More intense color based on distance
+    }
+
+    return Vector3D(0.0, 0.0, 0.0);
 }
