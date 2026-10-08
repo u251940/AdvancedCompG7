@@ -17,6 +17,7 @@
 
 #include "shaders/intersectionshader.h"
 #include "shaders/depthshader.h"
+#include "shaders/normalintegrator.h"
 
 
 #include "materials/phong.h"
@@ -227,9 +228,9 @@ int main()
     //First Assignment
     Shader *intersectionshader = new IntersectionShader (intersectionColor, bgColor);
     Shader *depthshader = new DepthShader (depthColor,7.5f, bgColor);
-    //(... normal, whitted) ...
+    Shader *normalintegrator = new NormalIntegrator();
 
-    Shader* shader = depthshader; //Current shader to be used within main()
+    Shader* shader = normalintegrator; //Current shader to be used within main()
   
 
     // Build the scene---------------------------------------------------------

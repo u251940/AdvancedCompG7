@@ -49,7 +49,8 @@ ACG_SOURCES_APPEND(${DIR_SOURCES}/materials)
 ACG_SOURCES_APPEND(${DIR_SOURCES}/shaders)
 ACG_SOURCES_APPEND(${DIR_SOURCES}/shapes)
 
-add_executable(${PROJECT_NAME} ${ACG_SOURCES} ${ACG_HEADERS})
+add_executable(${PROJECT_NAME} ${ACG_SOURCES} ${ACG_HEADERS}
+    src/shaders/normalintegrator.h)
 
 target_include_directories(${PROJECT_NAME} PUBLIC ${DIR_SOURCES})
 
