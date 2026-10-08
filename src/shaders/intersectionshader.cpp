@@ -24,7 +24,7 @@ Vector3D IntersectionShader::computeColor(const Ray &r, const std::vector<Shape*
     // TASK 2 --------
     // This if is only entered for certain pixels
     if (Utils::hasIntersection(r, objList)) //Checks if there's an intersection with the ray and the list of objects
-        return Vector3D(0.0, 1.0, 0.0);
+        return hitColor;
 
     // -------------------
     // 
