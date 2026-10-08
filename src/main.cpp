@@ -222,10 +222,11 @@ int main()
     // Declare the shader
     Vector3D bgColor(0.0, 0.0, 0.0); // Background color (for rays which do not intersect anything)
     Vector3D intersectionColor(1,0,0);
+    Vector3D depthColor(0, 1, 0);
     
     //First Assignment
     Shader *intersectionshader = new IntersectionShader (intersectionColor, bgColor);
-    Shader *depthshader = new DepthShader (intersectionColor,7.5f, bgColor);
+    Shader *depthshader = new DepthShader (depthColor,7.5f, bgColor);
     //(... normal, whitted) ...
 
     Shader* shader = depthshader; //Current shader to be used within main()

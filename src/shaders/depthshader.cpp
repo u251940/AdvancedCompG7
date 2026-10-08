@@ -23,7 +23,8 @@ Vector3D DepthShader::computeColor(const Ray &r, const std::vector<Shape*> &objL
 
         float distance = (r.o - intersection_pos).length(); //Normalize
 
-        return Vector3D(0,1.0 - distance/10.0, 0.0); //The further the color the less intense it will be
+        Vector3D final_col = color * (1.0 - distance / 10.0);
+        return final_col; //The further the color the less intense it will be
     }
 
     return Vector3D(0.0, 0.0, 0.0); //Black background for non-object areas
