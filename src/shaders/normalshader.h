@@ -1,5 +1,5 @@
-#ifndef NORMALINTEGRATOR_H
-#define NORMALINTEGRATOR_H
+#ifndef NORMALSHADER_H
+#define NORMALSHADER_H
 
 #include "shader.h"
 
@@ -16,4 +16,4 @@ public:
     Vector3D hitColor;
 };
 
-#endif // NORMALINTEGRATOR_H
+#endif // NORMALSHADER_H

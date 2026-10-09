@@ -17,7 +17,7 @@
 
 #include "shaders/intersectionshader.h"
 #include "shaders/depthshader.h"
-#include "shaders/normalintegrator.h"
+#include "shaders/normalshader.h"
 
 
 #include "materials/phong.h"
