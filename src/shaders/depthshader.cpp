@@ -29,9 +29,5 @@ Vector3D DepthShader::computeColor(const Ray &r, const std::vector<Shape*> &objL
 
     return Vector3D(0.0, 0.0, 0.0); //Black background for non-object areas
 
-
-    // WHITTED SHADER  ---------------------------------------
-    // 4.5.1
-
 }
 

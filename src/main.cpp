@@ -18,6 +18,7 @@
 #include "shaders/intersectionshader.h"
 #include "shaders/depthshader.h"
 #include "shaders/normalshader.h"
+#include "shaders/whittedintegrator.h"
 
 
 #include "materials/phong.h"
@@ -229,8 +230,9 @@ int main()
     Shader *intersectionshader = new IntersectionShader (intersectionColor, bgColor);
     Shader *depthshader = new DepthShader (depthColor,7.5f, bgColor);
     Shader *normalshader = new NormalShader();
+    Shader *whittedintegrator = new WhittedIntegrator( 0.3, bgColor);
 
-    Shader* shader = normalshader; //Current shader to be used within main()
+    Shader* shader = whittedintegrator; //Current shader to be used within main()
   
 
     // Build the scene---------------------------------------------------------
@@ -239,8 +241,8 @@ int main()
     Camera* cam;
     Scene myScene;
     //Create Scene Geometry and Illumiantion
-    buildSceneSphere(cam, film, myScene); //Task 2,3,4;
-    //buildSceneCornellBox(cam, film, myScene); //Task 5
+    //buildSceneSphere(cam, film, myScene); //Task 2,3,4;
+    buildSceneCornellBox(cam, film, myScene); //Task 5
 
     //---------------------------------------------------------------------------
 

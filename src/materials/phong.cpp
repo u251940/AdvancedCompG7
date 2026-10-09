@@ -17,7 +17,7 @@ Vector3D Phong::getReflectance(const Vector3D& n, const Vector3D& wo,
     Vector3D wr = 2 * (n * wi) * n - wi;
     Vector3D res = rho_d / (M_PI)+Ks * pow(dot(wo, wr), alpha);
 
-    return Vector3D(0.0);
+    return res;
 
 };
 
