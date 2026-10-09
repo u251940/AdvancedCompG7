@@ -36,6 +36,9 @@ struct Vector3D
     double lengthSq()    const;
     Vector3D normalized() const;
 
+    bool operator==(const Vector3D &v) const;
+    bool operator!=(const Vector3D &v) const;
+
 
 
     // Structure data

@@ -15,6 +15,7 @@ Vector3D WhittedIntegrator::computeColor(const Ray &r, const std::vector<Shape*>
 
     Intersection its;
     Vector3D DirIl;
+    Intersection sha; //shadow intersection
 
     if (Utils::getClosestIntersection(r, objList, its)) {
 
@@ -26,14 +27,16 @@ Vector3D WhittedIntegrator::computeColor(const Ray &r, const std::vector<Shape*>
 
             //Constants
             Vector3D n = its.normal; //normal
-            Vector3D wi = (lsList.at(s)->sampleLightPosition() - its.itsPoint).normalized(); //vector from intersection point to lightsource
+            Vector3D z = lsList.at(s)->sampleLightPosition() - its.itsPoint; //vector from intersection point to lightsource
+            Vector3D wi = (z).normalized(); //vector from intersection point to lightsource normalized
             Vector3D i = lsList.at(s)->getIntensity(); //Ls intensity
             Vector3D wo = (r.o - its.itsPoint).normalized(); //vector: origin to intersectionpoint
-            
-            
+            Ray *ri = new Ray(its.itsPoint, wi, 0, 0.0001, z.length()); //shadow ray
 
-            DirIl += i * its.shape->getMaterial().getReflectance(n, wo, wi) * dot(wi, n);
 
+            if(Utils::getClosestIntersection(*ri, objList, sha) == 0){ //Vs(x) = 1 if true
+                DirIl += i * its.shape->getMaterial().getReflectance(n, wo, wi) * std::max(0.0, dot(wi, n));
+            }
         }
         
         return DirIl;
