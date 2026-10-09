@@ -228,9 +228,9 @@ int main()
     //First Assignment
     Shader *intersectionshader = new IntersectionShader (intersectionColor, bgColor);
     Shader *depthshader = new DepthShader (depthColor,7.5f, bgColor);
-    Shader *normalintegrator = new NormalIntegrator();
+    Shader *normalshader = new NormalShader();
 
-    Shader* shader = normalintegrator; //Current shader to be used within main()
+    Shader* shader = normalshader; //Current shader to be used within main()
   
 
     // Build the scene---------------------------------------------------------

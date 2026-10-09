@@ -1,15 +1,15 @@
 #include "normalshader.h"
 #include "../core/utils.h"
 
-NormalIntegrator::NormalIntegrator() :
+NormalShader::NormalShader() :
     hitColor(Vector3D(1, 1, 1))
 { }
 
-NormalIntegrator::NormalIntegrator(Vector3D hitColor_, Vector3D bgColor_) :
+NormalShader::NormalShader(Vector3D hitColor_, Vector3D bgColor_) :
     Shader(bgColor_), hitColor(hitColor_)
 { }
 
-Vector3D NormalIntegrator::computeColor(const Ray &r, const std::vector<Shape*> &objList, const std::vector<LightSource*> &lsList) const
+Vector3D NormalShader::computeColor(const Ray &r, const std::vector<Shape*> &objList, const std::vector<LightSource*> &lsList) const
 {
     Intersection its;
         
