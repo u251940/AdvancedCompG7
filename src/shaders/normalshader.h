@@ -3,11 +3,11 @@
 
 #include "shader.h"
 
-class NormalIntegrator : public Shader
+class NormalShader : public Shader
 {
 public:
-    NormalIntegrator();
-    NormalIntegrator(Vector3D hitColor, Vector3D bgColor_);
+    NormalShader();
+    NormalShader(Vector3D hitColor, Vector3D bgColor_);
 
     virtual Vector3D computeColor(const Ray &r,
                              const std::vector<Shape*> &objList,
