@@ -1,4 +1,4 @@
-#include "normalintegrator.h"
+#include "normalshader.h"
 #include "../core/utils.h"
 
 NormalIntegrator::NormalIntegrator() :
