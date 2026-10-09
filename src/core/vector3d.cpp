@@ -128,3 +128,13 @@ std::ostream& operator<<(std::ostream& out, const Vector3D &v)
     out << "[" << v.x << ", " << v.y << ", " << v.z << "]";
     return out;
 }
+
+bool Vector3D::operator==(const Vector3D &v) const
+{
+    return x == v.x && y == v.y && z == v.z;
+}
+
+bool Vector3D::operator!=(const Vector3D &v) const
+{
+    return !(*this == v);
+}
