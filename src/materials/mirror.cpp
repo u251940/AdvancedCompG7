@@ -10,12 +10,15 @@ Ke(Ke_), rho_d(rho_d_){}
 
 Vector3D Mirror::getReflectance(const Vector3D& n, const Vector3D& wo,
     const Vector3D& wi) const {
-    return  rho_d/3.1416;
+    std::cout << "Warning! Calling \"Material::getReflectance()\" for a mirror material"
+              << std::endl;
+
+    return  -1;
 };
 
 double Mirror::getIndexOfRefraction() const
 {
-    std::cout << "Warning! Calling \"Material::getIndexOfRefraction()\" for a non-transmissive material"
+    std::cout << "Warning! Calling \"Material::getIndexOfRefraction()\" for a mirror material"
               << std::endl;
 
     return -1;
@@ -24,11 +27,17 @@ double Mirror::getIndexOfRefraction() const
 
 Vector3D Mirror::getEmissiveRadiance() const
 {
-    return Ke;
+    std::cout << "Warning! Calling \"Material::getEmissiveRadiance()\" for a mirror material"
+        << std::endl;
+
+    return -1;
 }
 
 
 Vector3D Mirror::getDiffuseReflectance() const
 {
-    return rho_d;
+    std::cout << "Warning! Calling \"Material::getDiffuseReflectance()\" for a mirror material"
+              << std::endl;
+
+    return -1;
 }
