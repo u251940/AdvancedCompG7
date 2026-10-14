@@ -15,7 +15,7 @@ public:
     bool hasSpecular() const { return true; }
     bool hasTransmission() const { return false; }
     bool hasDiffuseOrGlossy() const { return false; }
-    bool isEmissive() const { return true; }
+    bool isEmissive() const { return false; }
 
     double getIndexOfRefraction() const;
     Vector3D getEmissiveRadiance() const;
