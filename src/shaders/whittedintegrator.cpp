@@ -20,18 +20,28 @@ Vector3D WhittedIntegrator::computeColor(const Ray &r, const std::vector<Shape*>
 
     if (Utils::getClosestIntersection(r, objList, its)) {
 
+        //Constants not dependent on the light list
+        Vector3D n = its.normal; //normal
+        Vector3D wo = (r.o - its.itsPoint).normalized(); //vector: origin to intersectionpoint
+
+        if(its.shape->getMaterial().hasSpecular() == true) {
+
+            Vector3D wr = 2*dot(wo, n)*n - wo;
+            Ray *ref = new Ray(its.itsPoint, wr, 0, 0.0001, INFINITY);
+            return computeColor(*ref, objList, lsList);
+
+        }
+
         Vector3D dif = its.shape->getMaterial().getDiffuseReflectance();
 
         DirIl = dif*ambient;
 
         for(int s = 0; s < lsList.size(); s++) {
 
-            //Constants
-            Vector3D n = its.normal; //normal
+            //Constants related to lights list
             Vector3D z = lsList.at(s)->sampleLightPosition() - its.itsPoint; //vector from intersection point to lightsource
             Vector3D wi = (z).normalized(); //vector from intersection point to lightsource normalized
             Vector3D i = lsList.at(s)->getIntensity(); //Ls intensity
-            Vector3D wo = (r.o - its.itsPoint).normalized(); //vector: origin to intersectionpoint
             Ray *ri = new Ray(its.itsPoint, wi, 0, 0.0001, z.length()); //shadow ray
 
 
