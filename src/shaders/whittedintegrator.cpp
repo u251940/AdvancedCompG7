@@ -2,6 +2,7 @@
 
 #include "../core/utils.h"
 
+
 WhittedIntegrator::WhittedIntegrator() {
     ambient = 0.0;
 }
@@ -59,3 +60,22 @@ Vector3D WhittedIntegrator::computeColor(const Ray &r, const std::vector<Shape*>
     }
 }
 
+bool hasTranmission(Ray &r, const std::vector<Shape*>& objList, Vector3D wt) {
+    // Get refractive indexes
+    Intersection its;
+    Utils::getClosestIntersection(r, objList, its); //Store intersection with closest object
+    float n1 = its.shape->getMaterial().getIndexOfRefraction();
+
+    //SHOULD CHECK IF INTERSECTION IS INSIDE OR OUTSIDE THE SPHERE
+
+    float n2;
+
+    float ut = n1 / n2;
+
+    Vector3D wo = (r.o - its.itsPoint).normalized(); //vector: origin to intersectionpoint
+    Vector3D n = its.normal;
+
+    wt = -ut * wo + n * (ut * dot(n, wo) - sqrt(1 - pow(ut, 2) * (1 - pow(dot(n, wo), 2))));
+
+    return true;
+}

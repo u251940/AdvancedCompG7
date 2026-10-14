@@ -3,6 +3,9 @@
 
 #include "shader.h"
 
+#include <cmath>
+#include <iostream>
+
 
 class WhittedIntegrator : public Shader
 {
@@ -13,6 +16,8 @@ public:
     Vector3D computeColor(const Ray &r,
                              const std::vector<Shape*> &objList,
                              const std::vector<LightSource*> &lsList) const;
+
+    bool hasTransmission(const Ray &r);
 
 private:
     double ambient;
