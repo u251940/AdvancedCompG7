@@ -54,7 +54,7 @@ void buildSceneCornellBox(Camera*& cam, Film*& film,
     Material* blueGlossy_80 = new Phong(Vector3D(0.2, 0.3, 0.5), Vector3D(0.8, 0.7, 0.5), 80);
     Material* cyandiffuse = new Phong(Vector3D(0.2, 0.8, 0.8), Vector3D(0, 0, 0), 100);
 
-    Material* emissive = new Emissive(Vector3D(25, 25, 25), Vector3D(0.5));
+    Material* emissive = new Emissive(Vector3D(2, 2, 2), Vector3D(0.5));
 
     //Task 5.3
     Material* mirror = new Mirror();
@@ -98,8 +98,8 @@ void buildSceneCornellBox(Camera*& cam, Film*& film,
     myScene.AddObject(s1);
     myScene.AddObject(s2);
     myScene.AddObject(square);
-    //PointLightSource* myPointLight = new PointLightSource(Vector3D(0, 2.5, 3.0), Vector3D(2.0));
-    //myScene.AddPointLight(myPointLight);
+    PointLightSource* myPointLight = new PointLightSource(Vector3D(0, 2.5, 3.0), Vector3D(2.0));
+    myScene.AddPointLight(myPointLight);
 }
 
 
