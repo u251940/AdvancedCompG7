@@ -20,4 +20,4 @@ Vector3D AreaLightSource::sampleLightPosition()   const
     Vector3D pos = myAreaLightsource->corner + myAreaLightsource->v1*a + myAreaLightsource->v2*a;
     return pos;
 }
-
+        
