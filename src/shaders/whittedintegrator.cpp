@@ -36,7 +36,7 @@ Vector3D WhittedIntegrator::computeColor(const Ray &r, const std::vector<Shape*>
             // Compute transmittive refraction by components
             float ut = its.shape->getMaterial().getIndexOfRefraction();
 
-            if (dot(wo, n) < 0.0) {//Less than 90º, ray is entering the sphere 
+            if (dot(wo, n) < 0.0) {//Less than 90ï¿½, ray is entering the sphere 
                 // Invert ratio
                 ut = 1.0 / ut;
                 n = -n; // Invert so that computations line up as if it were coming from the outside of the sphere
