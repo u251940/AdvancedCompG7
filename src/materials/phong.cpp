@@ -1,4 +1,5 @@
 #include "phong.h"
+#include "../core/utils.h"
 
 #define _USE_MATH_DEFINES // Must be defined BEFORE including math.h
 #include <iostream>
@@ -15,7 +16,8 @@ Vector3D Phong::getReflectance(const Vector3D& n, const Vector3D& wo,
     const Vector3D& wi) const { // Compute f_r(n, wi, wo)
 
     Vector3D wr = 2 * dot(n, wi) * n - wi;
-    Vector3D res = rho_d / (M_PI)+Ks * pow(dot(wo, wr), alpha);
+
+    Vector3D res = rho_d / M_PI + (alpha + 2) / (2 * M_PI) * Ks * pow(std::max(0.0, dot(wr, wo)), alpha);
 
     return res;
 

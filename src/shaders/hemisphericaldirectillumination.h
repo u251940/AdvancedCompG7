@@ -1,27 +1,20 @@
-#ifndef HEMISPHERICALDIR
-#define HEMISPHERICALDIR
+#ifndef HEMISPHERICALDIRECTSHADER_H
+#define HEMISPHERICALDIRECTSHADER_H
 
 #include "shader.h"
 
-#include <cmath>
-#include <iostream>
-
-
-class HemisphericalDirect : public Shader
+class HemisphericalDirectShader : public Shader
 {
 public:
-    HemisphericalDirect();
-    HemisphericalDirect(double ambient_,  Vector3D bgColor_);
+    HemisphericalDirectShader();
+    HemisphericalDirectShader(Vector3D hitColor, Vector3D bgColor_);
 
-    Vector3D computeColor(const Ray &r,
-                             const std::vector<Shape*> &objList,
-                             const std::vector<LightSource*> &lsList) const;
+    virtual Vector3D computeColor(const Ray& r,
+        const std::vector<Shape*>& objList,
+        const std::vector<LightSource*>& lsList) const;
 
-    bool hasTransmission(const Ray &r);
-
-    Vector3D randomDir();
-
-private:
+    int spp;
+    Vector3D hitColor;
 };
 
-#endif // HEMISPHERICALDIR
+#endif // INTERSECTIONSHADER_H
