@@ -17,8 +17,6 @@ public:
                              const std::vector<Shape*> &objList,
                              const std::vector<LightSource*> &lsList) const;
 
-    bool hasTransmission(const Ray &r);
-
 private:
     double ambient;
 };
