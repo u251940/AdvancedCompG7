@@ -5,7 +5,8 @@
 #include <math.h>
 
 
-HemisphericalDirect::HemisphericalDirect(int spp_) {
+HemisphericalDirectShader::HemisphericalDirectShader(double ambient_, int spp_) {
+    ambient = ambient_;
     spp = spp_;
 }
 
@@ -24,21 +25,22 @@ Vector3D HemisphericalDirect::computeColor(const Ray& r, const std::vector<Shape
         }
 
         for (int s = 0; s < spp; s++) {
-                // Generate random vector
-                Vector3D rand_dir = hemispherical_sam.getSample(its.normal);
-                //Shoot ray in random direction
-                Ray rand_ray = Ray(its.itsPoint, rand_dir, r.depth + 1);
+            // Generate random vector
+            Vector3D rand_dir = hemispherical_sam.getSample(its.normal);
+            //Shoot ray in random direction
+            Ray rand_ray = Ray(its.itsPoint, rand_dir, r.depth + 1);
 
-                if (Utils::getClosestIntersection(rand_ray, objList, its2)) {
-                    Vector3D wo = (r.o - its.itsPoint).normalized();
-                    Vector3D mat_reflectance = its.shape->getMaterial().getReflectance(its.normal, wo, rand_ray.d);
+            if (Utils::getClosestIntersection(rand_ray, objList, its2)) {
+                Vector3D wo = (r.o - its.itsPoint).normalized();
+                Vector3D mat_reflectance = its.shape->getMaterial().getReflectance(its.normal, wo, rand_ray.d);
 
-                    if (its2.shape->getMaterial().isEmissive()) {
-                        estimation += (its2.shape->getMaterial().getEmissiveRadiance() * mat_reflectance * dot(rand_ray.d, its.normal)) / (1 / (2 * M_PI));
-                    }
-                }       
+                if (its2.shape->getMaterial().isEmissive()) {
+                    estimation += (its2.shape->getMaterial().getEmissiveRadiance() * mat_reflectance * dot(rand_ray.d, its.normal)) / (1 / (2 * M_PI));
+                }
+            }       
         }
 
-        return estimation / spp;
+        Vector3D mat_diff = its.shape->getMaterial().getDiffuseReflectance();
+        return (ambient * mat_diff) + (estimation / spp);
     }
 }
