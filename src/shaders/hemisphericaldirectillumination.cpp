@@ -1,25 +1,39 @@
-#include "hemisphericaldirectillumination.h"
+﻿#include "hemisphericaldirectillumination.h"
+#include "../core/hemisphericalsampler.h"
 #include "../core/utils.h"
 
-HemisphericalDirectShader::HemisphericalDirectShader() :
-    hitColor(Vector3D(1, 0, 0))
-{
+#include <math.h>
+
+
+HemisphericalDirectShader::HemisphericalDirectShader(int spp_) {
+    spp = spp_;
 }
 
-HemisphericalDirectShader::HemisphericalDirectShader(Vector3D hitColor_, Vector3D bgColor_) :
-    Shader(bgColor_), hitColor(hitColor_)
-{
-}
 
 Vector3D HemisphericalDirectShader::computeColor(const Ray& r, const std::vector<Shape*>& objList, const std::vector<LightSource*>& lsList) const
 {
+    HemisphericalSampler hemispherical_sam;
     Intersection its;
     if (Utils::getClosestIntersection(r, objList, its)) {
-        for (int n = 0; n < spp; n++) { //For all the samples in a single pixel
-            ;
+        Vector3D estimation = Vector3D(0.0, 0.0, 0.0);
+        Intersection its2;
+
+        for (int s = 0; s < spp; s++) {
+                // Generate random vector
+                Vector3D rand_dir = hemispherical_sam.getSample(its.normal);
+                //Shoot ray in random direction
+                Ray rand_ray = Ray(its.itsPoint, rand_dir, r.depth + 1);
+
+                if (Utils::getClosestIntersection(rand_ray, objList, its2)) {
+                    Vector3D wo = (r.o - its.itsPoint).normalized();
+                    Vector3D mat_reflectance = its.shape->getMaterial().getReflectance(its.normal, wo, rand_ray.d);
+
+                    if (its2.shape->getMaterial().isEmissive()) {
+                        estimation += (its2.shape->getMaterial().getEmissiveRadiance() * mat_reflectance * dot(rand_ray.d, its.normal)) / (1 / (2 * M_PI));
+                    }
+                }       
         }
+
+        return estimation / spp;
     }
-
-
-    return bgColor;
 }

@@ -10,6 +10,7 @@
 #include "../shapes/shape.h"
 
 
+
 #define PBSTR "||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||"
 #define PBWIDTH 60
 
@@ -22,7 +23,6 @@ public:
     static bool hasIntersection(const Ray &ray, const std::vector<Shape*> &objectsList);
     static Vector3D scalarToRGB(double scalar);
     static double degreesToRadians(double degrees);
-
 
 
     static Vector3D computeReflectionDirection(const Vector3D &Direction, const Vector3D &normal);
