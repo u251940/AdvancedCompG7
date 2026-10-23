@@ -10,7 +10,7 @@
 class HemisphericalDirect : public Shader
 {
 public:
-    HemisphericalDirectShader(int spp_);
+    HemisphericalDirect(int spp_);
 
     Vector3D computeColor(const Ray& r,
         const std::vector<Shape*>& objList,

@@ -11,7 +11,7 @@ class AreaDirect : public Shader
 {
 public:
     AreaDirect();
-    AreaDirect(Vector3D bgColor_, int spp);
+    AreaDirect(Vector3D bgColor_, int spp, double ambient);
 
     Vector3D computeColor(const Ray &r,
                              const std::vector<Shape*> &objList,
@@ -21,6 +21,7 @@ public:
 
 private:
     int spp;
+    double ambient;
 };
 
 #endif // AREADIR

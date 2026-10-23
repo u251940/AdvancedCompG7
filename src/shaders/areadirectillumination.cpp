@@ -2,11 +2,11 @@
 #include "../core/utils.h"
 
 AreaDirect::AreaDirect():
-    spp(30)
+    spp(30), ambient(0.0)
 {}
 
-AreaDirect::AreaDirect(Vector3D bgColor_, int spp_): 
-    Shader(bgColor_), spp(spp_)
+AreaDirect::AreaDirect(Vector3D bgColor_, int spp_, double ambient): 
+    Shader(bgColor_), spp(spp_), ambient(ambient)
 {}
 
 Vector3D AreaDirect::computeColor(const Ray &r, const std::vector<Shape*> &objList, const std::vector<LightSource*> &lslist) const{
@@ -19,7 +19,7 @@ Vector3D AreaDirect::computeColor(const Ray &r, const std::vector<Shape*> &objLi
         if(its.shape->getMaterial().isEmissive()) {
 
             return its.shape->getMaterial().getEmissiveRadiance();
-            
+
         }
 
         for(int i = 0; i < lslist.size(); i++) {
@@ -32,13 +32,13 @@ Vector3D AreaDirect::computeColor(const Ray &r, const std::vector<Shape*> &objLi
                 // Constants
                 Vector3D y = lslist.at(i)->sampleLightPosition();
                 Vector3D wi = (y - its.itsPoint).normalized();
-                Ray *sha = new Ray(its.itsPoint, wi, r.depth + 1, 0.0001, (y-its.itsPoint).length());
+                Ray sha(its.itsPoint, wi, r.depth + 1, 0.0001, (y - its.itsPoint).length());
                 Intersection sha_i;
 
-                if(Utils::getClosestIntersection(*sha, objList, sha_i) == 0) {
+                if(Utils::getClosestIntersection(sha, objList, sha_i) == 0) {
 
                     float G = (std::fmax(0.0, dot(nx, wi))*std::fmax(0.0, dot(-wi, ny)))/(y-its.itsPoint).lengthSq();
-                    Vector3D L_dir = L_dir + (lslist.at(i)->getIntensity()*its.shape->getMaterial().getReflectance(nx, r.d, wi)*G)/pA;
+                    L_dir += (lslist.at(i)->getIntensity()*its.shape->getMaterial().getReflectance(nx, -r.d, wi)*G)/pA;
 
                 }
 
@@ -48,7 +48,7 @@ Vector3D AreaDirect::computeColor(const Ray &r, const std::vector<Shape*> &objLi
             }
         }
 
-        L_dir = L_dir/spp;
+        L_dir = L_dir/spp + its.shape->getMaterial().getDiffuseReflectance()*ambient;
 
         return L_dir;
     }
