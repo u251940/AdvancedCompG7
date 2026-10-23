@@ -35,6 +35,7 @@ public:
 
 private:
     Square* myAreaLightsource;
+    double distribution;
 };
 
 #endif 

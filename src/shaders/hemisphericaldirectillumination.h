@@ -1,9 +1,13 @@
-#ifndef HEMISPHERICALDIRECTSHADER_H
-#define HEMISPHERICALDIRECTSHADER_H
+#ifndef HEMISPHERICALDIR
+#define HEMISPHERICALDIR
 
 #include "shader.h" 
 
-class HemisphericalDirectShader : public Shader
+#include <cmath>
+#include <iostream>
+
+
+class HemisphericalDirect : public Shader
 {
 public:
     HemisphericalDirectShader(int spp_);
@@ -12,6 +16,7 @@ public:
         const std::vector<Shape*>& objList,
         const std::vector<LightSource*>& lsList) const;
 
+private:
     int spp;
 };
 
