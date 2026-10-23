@@ -14,9 +14,14 @@ Vector3D HemisphericalDirectShader::computeColor(const Ray& r, const std::vector
 {
     HemisphericalSampler hemispherical_sam;
     Intersection its;
+
     if (Utils::getClosestIntersection(r, objList, its)) {
         Vector3D estimation = Vector3D(0.0, 0.0, 0.0);
         Intersection its2;
+
+        if (its.shape->getMaterial().isEmissive()) {
+            return its.shape->getMaterial().getEmissiveRadiance();
+        }
 
         for (int s = 0; s < spp; s++) {
                 // Generate random vector
