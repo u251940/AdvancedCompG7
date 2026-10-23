@@ -20,6 +20,7 @@
 #include "shaders/normalshader.h"
 #include "shaders/whittedintegrator.h"
 #include "shaders/hemisphericaldirectillumination.h"
+#include "shaders/areadirectillumination.h"
 
 
 #include "materials/phong.h"
@@ -238,7 +239,7 @@ int main()
     Shader *whittedintegrator = new WhittedIntegrator( 0.3, bgColor);
     Shader *hemisphericalshader = new HemisphericalDirectShader(0.2, 128);
 
-    Shader* shader = hemisphericalshader; //Current shader to be used within main()
+    Shader* shader = areadirshader; //Current shader to be used within main()
   
 
     // Build the scene---------------------------------------------------------
