@@ -55,7 +55,7 @@ void buildSceneCornellBox(Camera*& cam, Film*& film,
     Material* blueGlossy_80 = new Phong(Vector3D(0.2, 0.3, 0.5), Vector3D(0.8, 0.7, 0.5), 80);
     Material* cyandiffuse = new Phong(Vector3D(0.2, 0.8, 0.8), Vector3D(0, 0, 0), 100);
 
-    Material* emissive = new Emissive(Vector3D(2, 2, 2), Vector3D(0.5));
+    Material* emissive = new Emissive(Vector3D(25, 25, 25), Vector3D(0.5));
 
     //Task 5.3
     Material* mirror = new Mirror();
@@ -236,7 +236,7 @@ int main()
     Shader *depthshader = new DepthShader (depthColor,7.5f, bgColor);
     Shader *normalshader = new NormalShader();
     Shader *whittedintegrator = new WhittedIntegrator( 0.3, bgColor);
-    Shader *hemisphericalshader = new HemisphericalDirectShader(30);
+    Shader *hemisphericalshader = new HemisphericalDirectShader(128);
 
     Shader* shader = hemisphericalshader; //Current shader to be used within main()
   
