@@ -1,7 +1,7 @@
 #include "arealightsource.h"
 
 AreaLightSource::AreaLightSource(Square* areaLightsource_) :
-    myAreaLightsource(areaLightsource_)
+    myAreaLightsource(areaLightsource_), distribution(1/(areaLightsource_->v1.length()*areaLightsource_->v2.length()))
 { }
 
 
@@ -20,4 +20,4 @@ Vector3D AreaLightSource::sampleLightPosition()   const
     Vector3D pos = myAreaLightsource->corner + myAreaLightsource->v1*a + myAreaLightsource->v2*a;
     return pos;
 }
-        
+
