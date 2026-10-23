@@ -1,12 +1,12 @@
 #include "hemisphericaldirectillumination.h"
 #include "../core/utils.h"
 
-HemisphericalDirectShader::HemisphericalDirectShader() :
+HemisphericalDirect::HemisphericalDirect() :
     hitColor(Vector3D(1, 0, 0))
 {
 }
 
-HemisphericalDirectShader::HemisphericalDirectShader(Vector3D hitColor_, Vector3D bgColor_) :
+HemisphericalDirect::HemisphericalDirect(Vector3D hitColor_, Vector3D bgColor_) :
     Shader(bgColor_), hitColor(hitColor_)
 {
 }
