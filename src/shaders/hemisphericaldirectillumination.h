@@ -1,7 +1,7 @@
 #ifndef HEMISPHERICALDIR
 #define HEMISPHERICALDIR
 
-#include "shader.h"
+#include "shader.h" 
 
 #include <cmath>
 #include <iostream>
@@ -10,19 +10,14 @@
 class HemisphericalDirect : public Shader
 {
 public:
-    HemisphericalDirect();
-    HemisphericalDirect(double ambient_,  Vector3D bgColor_);
+    HemisphericalDirectShader(int spp_);
 
-    Vector3D computeColor(const Ray &r,
-                             const std::vector<Shape*> &objList,
-                             const std::vector<LightSource*> &lsList) const;
-
-    bool hasTransmission(const Ray &r);
-
-    Vector3D randomDir();
+    Vector3D computeColor(const Ray& r,
+        const std::vector<Shape*>& objList,
+        const std::vector<LightSource*>& lsList) const;
 
 private:
     int spp;
 };
 
-#endif // HEMISPHERICALDIR
+#endif // HEMISPHERICALDIRECTSHADER_H

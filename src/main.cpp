@@ -19,6 +19,7 @@
 #include "shaders/depthshader.h"
 #include "shaders/normalshader.h"
 #include "shaders/whittedintegrator.h"
+#include "shaders/hemisphericaldirectillumination.h"
 
 
 #include "materials/phong.h"
@@ -54,7 +55,7 @@ void buildSceneCornellBox(Camera*& cam, Film*& film,
     Material* blueGlossy_80 = new Phong(Vector3D(0.2, 0.3, 0.5), Vector3D(0.8, 0.7, 0.5), 80);
     Material* cyandiffuse = new Phong(Vector3D(0.2, 0.8, 0.8), Vector3D(0, 0, 0), 100);
 
-    Material* emissive = new Emissive(Vector3D(2, 2, 2), Vector3D(0.5));
+    Material* emissive = new Emissive(Vector3D(25, 25, 25), Vector3D(0.5));
 
     //Task 5.3
     Material* mirror = new Mirror();
@@ -91,9 +92,9 @@ void buildSceneCornellBox(Camera*& cam, Film*& film,
 
     Matrix4x4 sphereTransform2;
     sphereTransform2 = Matrix4x4::translate(Vector3D(-1.5, -offset + 3 * radius, 4));
-    Shape* s2 = new Sphere(radius, sphereTransform2, transmissive);
+    Shape* s2 = new Sphere(radius, sphereTransform2, blueGlossy_20); // Change to tranmissive later
 
-    Shape* square = new Square(Vector3D(offset + 0.999, -offset - 0.2, 3.0), Vector3D(0.0, 4.0, 0.0), Vector3D(0.0, 0.0, 2.0), Vector3D(-1.0, 0.0, 0.0), mirror);
+    Shape* square = new Square(Vector3D(offset + 0.999, -offset - 0.2, 3.0), Vector3D(0.0, 4.0, 0.0), Vector3D(0.0, 0.0, 2.0), Vector3D(-1.0, 0.0, 0.0), blueGlossy_20); // Change to mirror later
 
     myScene.AddObject(s1);
     myScene.AddObject(s2);
@@ -235,8 +236,9 @@ int main()
     Shader *depthshader = new DepthShader (depthColor,7.5f, bgColor);
     Shader *normalshader = new NormalShader();
     Shader *whittedintegrator = new WhittedIntegrator( 0.3, bgColor);
+    Shader *hemisphericalshader = new HemisphericalDirectShader(128);
 
-    Shader* shader = whittedintegrator; //Current shader to be used within main()
+    Shader* shader = hemisphericalshader; //Current shader to be used within main()
   
 
     // Build the scene---------------------------------------------------------
