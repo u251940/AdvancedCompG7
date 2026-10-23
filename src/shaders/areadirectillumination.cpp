@@ -16,6 +16,12 @@ Vector3D AreaDirect::computeColor(const Ray &r, const std::vector<Shape*> &objLi
 
     if(Utils::getClosestIntersection(r, objList, its)) {
 
+        if(its.shape->getMaterial().isEmissive()) {
+
+            return its.shape->getMaterial().getEmissiveRadiance();
+            
+        }
+
         for(int i = 0; i < lslist.size(); i++) {
             // Constants
             Vector3D nx = its.normal;
