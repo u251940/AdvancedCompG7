@@ -7,7 +7,7 @@
 #include <iostream>
 
 
-class HemisphericalDirect : public Shader
+class HemisphericalDirectShader : public Shader
 {
 public:
     HemisphericalDirectShader(double ambient_, int spp_);
