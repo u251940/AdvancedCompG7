@@ -2,6 +2,8 @@
 #include "../core/utils.h"
 #include "../core/hemisphericalsampler.h"
 
+#include <math.h>
+
 PathTracer::PathTracer():
     spp(30), ambient(0.0)
 {}
