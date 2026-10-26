@@ -21,6 +21,7 @@
 #include "shaders/whittedintegrator.h"
 #include "shaders/hemisphericaldirectillumination.h"
 #include "shaders/areadirectillumination.h"
+#include "shaders/pathtracer.h"
 
 
 #include "materials/phong.h"
@@ -239,8 +240,9 @@ int main()
     Shader *whittedintegrator = new WhittedIntegrator( 0.3, bgColor);
     Shader *hemisphericalshader = new HemisphericalDirectShader(0.3, 120);
     Shader *areadirshader = new AreaDirect(bgColor, 120, 0.3);
+    Shader *pathtracer = new PathTracer(bgColor, 0.3, 5, 120);
 
-    Shader* shader = areadirshader; //Current shader to be used within main()
+    Shader* shader = pathtracer; //Current shader to be used within main()
   
 
     // Build the scene---------------------------------------------------------

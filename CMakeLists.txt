@@ -52,7 +52,8 @@ ACG_SOURCES_APPEND(${DIR_SOURCES}/shapes)
 add_executable(${PROJECT_NAME} ${ACG_SOURCES} ${ACG_HEADERS}
     src/shaders/normalshader.h
     src/shaders/whittedintegrator.h
-    src/materials/mirror.h)
+    src/materials/mirror.h
+    src/shaders/pathtracer.h)
 
 target_include_directories(${PROJECT_NAME} PUBLIC ${DIR_SOURCES})
 
