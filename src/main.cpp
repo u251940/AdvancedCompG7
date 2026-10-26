@@ -237,7 +237,8 @@ int main()
     Shader *depthshader = new DepthShader (depthColor,7.5f, bgColor);
     Shader *normalshader = new NormalShader();
     Shader *whittedintegrator = new WhittedIntegrator( 0.3, bgColor);
-    Shader *hemisphericalshader = new HemisphericalDirectShader(0.2, 128);
+    Shader *hemisphericalshader = new HemisphericalDirectShader(0.3, 120);
+    Shader *areadirshader = new AreaDirect(bgColor, 120, 0.3);
 
     Shader* shader = areadirshader; //Current shader to be used within main()
   

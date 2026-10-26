@@ -11,7 +11,7 @@ HemisphericalDirectShader::HemisphericalDirectShader(double ambient_, int spp_) 
 }
 
 
-Vector3D HemisphericalDirect::computeColor(const Ray& r, const std::vector<Shape*>& objList, const std::vector<LightSource*>& lsList) const
+Vector3D HemisphericalDirectShader::computeColor(const Ray& r, const std::vector<Shape*>& objList, const std::vector<LightSource*>& lsList) const
 {
     HemisphericalSampler hemispherical_sam;
     Intersection its;
