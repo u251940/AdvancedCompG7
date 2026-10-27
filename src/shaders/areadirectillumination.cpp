@@ -35,15 +35,12 @@ Vector3D AreaDirect::computeColor(const Ray &r, const std::vector<Shape*> &objLi
                 Ray sha(its.itsPoint, wi, r.depth + 1, 0.0001, (y - its.itsPoint).length());
                 Intersection sha_i;
 
-                if(Utils::getClosestIntersection(sha, objList, sha_i) == 0) {
+                if(Utils::getClosestIntersection(sha, objList, sha_i) == 0) { //Same as visibility term
 
                     float G = (std::fmax(0.0, dot(nx, wi))*std::fmax(0.0, dot(-wi, ny)))/(y-its.itsPoint).lengthSq();
                     L_dir += (lslist.at(i)->getIntensity()*its.shape->getMaterial().getReflectance(nx, -r.d, wi)*G)/pA;
 
                 }
-
-                
-
 
             }
         }
@@ -52,8 +49,6 @@ Vector3D AreaDirect::computeColor(const Ray &r, const std::vector<Shape*> &objLi
 
         return L_dir;
     }
-
-
 
     return L_dir;
 }

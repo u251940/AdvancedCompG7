@@ -13,9 +13,7 @@ public:
     NEEShader();
     NEEShader(Vector3D bgColor_, double ambient_, int max_depth_, int spp);
 
-    Vector3D computeColor(const Ray& r,
-        const std::vector<Shape*>& objList,
-        const std::vector<LightSource*>& lslist) const;
+
 
     Vector3D computeRadiance(const Ray& r,
         const std::vector<Shape*>& objList,
@@ -33,7 +31,9 @@ public:
         const std::vector<Shape*>& objList,
         const std::vector<LightSource*>& lslist) const;
 
-
+    Vector3D computeColor(const Ray& r,
+        const std::vector<Shape*>& objList,
+        const std::vector<LightSource*>& lslist) const;
 
 private:
     int spp;
