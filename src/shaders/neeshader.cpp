@@ -24,16 +24,32 @@ Vector3D NEEShader::computeRadiance(const Ray& r, const std::vector<Shape*>& obj
         if (its.shape->getMaterial().isEmissive()) {
             Le = its.shape->getMaterial().getEmissiveRadiance();
         }
-        else {
-            Lr = ReflectedRadiance(r, objList, lslist);
-        }
     }
+
+     Lr = ReflectedRadiance(r, objList, lslist);
+
     return Le + Lr;
     //return bgColor;
 }
 
 
 Vector3D NEEShader::ReflectedRadiance(const Ray& r, const std::vector<Shape*>& objList, const std::vector<LightSource*>& lslist) const {
+    Intersection its;
+    
+    if (Utils::getClosestIntersection(r, objList, its)) {
+        if (r.depth >= max_depth) {
+            if (its.shape->getMaterial().isEmissive()) {
+                return its.shape->getMaterial().getEmissiveRadiance();
+            }
+            else {
+                return Vector3D(0.0);
+            }
+        }
+    }
+
+    //NOISE CAUSED DUE TO SHARP SPECULAR
+    // We need some other methods like important sampling
+
     Vector3D Ldir = DirectRadiance(r, objList, lslist);
     Vector3D Lind = IndirectRadiance(r, objList, lslist);
     return Ldir + Lind;
@@ -42,7 +58,6 @@ Vector3D NEEShader::ReflectedRadiance(const Ray& r, const std::vector<Shape*>& o
 Vector3D NEEShader::DirectRadiance(const Ray& r, const std::vector<Shape*>& objList, const std::vector<LightSource*>& lslist) const {
     Intersection its;
     Vector3D L_dir = Vector3D(0.0);
-    Vector3D ambient_vec;
 
     if (Utils::getClosestIntersection(r, objList, its)) {
         for (int i = 0; i < lslist.size(); i++) {
@@ -57,56 +72,18 @@ Vector3D NEEShader::DirectRadiance(const Ray& r, const std::vector<Shape*>& objL
             Ray sha(its.itsPoint, wi, r.depth + 1, 0.0001, (y - its.itsPoint).length());
             Intersection sha_i;
 
-            if (Utils::getClosestIntersection(sha, objList, sha_i) == 0) { //Same as visibility term
+            if (Utils::hasIntersection(sha, objList) == 0) { //Same as visibility term
                 //MIRROR
-                if (its.shape->getMaterial().hasSpecular() == true) {
-                    Vector3D wr = 2 * dot(-r.d, its.normal) * its.normal + r.d;
-                    Ray nr = Ray(its.itsPoint, wr, r.depth + 1, 0.0001, INFINITY); //Create ray with mirrored direction
-                    return ReflectedRadiance(nr, objList, lslist);
-                }
-
-                //TRANSMISSION
-                else if (its.shape->getMaterial().hasTransmission()) {
-
-                    // Compute transmittive refraction by components
-                    double ut = its.shape->getMaterial().getIndexOfRefraction();
-                    Vector3D n = its.normal;
-                    Vector3D wo = -r.d;
-
-                    if (dot(wo, n) < 0.0) {//Less than 90�, ray is entering the sphere 
-                        // Invert ratio
-                        ut = 1.0 / ut;
-                        n = -n; // Invert so that computations line up as if it were coming from the outside of the sphere
-                    }
-
-                    double rad = 1 - pow(ut, 2) * (1 - pow(dot(n, wo), 2));
-
-                    // Check if reflection happens from the inside or the outside 
-
-                    if (rad < 0) { // Total internal reflection, no tranmission occurs, just return specular color
-                        Vector3D wr = 2 * dot(wo, n) * n - wo;
-                        Ray nr = Ray(its.itsPoint, wr, r.depth + 1, 0.0001, INFINITY); //Create ray with mirrored direction
-                        return ReflectedRadiance(nr, objList, lslist);
-                    }
-
-                    else { // Transmission occurs, get wt
-                        Vector3D wt = -ut * wo + n * (ut * dot(n, wo) - sqrt(rad));
-                        Ray nr = Ray(its.itsPoint, wt, r.depth + 1, 0.0001, INFINITY); //+1 as it is the second bounce of the original ray r
-                        return ReflectedRadiance(nr, objList, lslist);
-                    }
-                }
 
 
-                else {
                     float G = (std::fmax(0.0, dot(nx, wi)) * std::fmax(0.0, dot(-wi, ny))) / (y - its.itsPoint).lengthSq();
                     L_dir += (lslist.at(i)->getIntensity() * its.shape->getMaterial().getReflectance(nx, -r.d, wi) * G) / pA;
-                    ambient_vec = its.shape->getMaterial().getDiffuseReflectance() * ambient;
+                    //ambient_vec = its.shape->getMaterial().getDiffuseReflectance() * ambient;
                 }
 
-            }
         }
 
-        L_dir = L_dir + ambient_vec;
+        L_dir = L_dir; //NO AMBIENT VEC IF THERE'S INDIRECT LIGHTNING
 
         return L_dir;
     }
@@ -122,60 +99,22 @@ Vector3D NEEShader::IndirectRadiance(const Ray& r, const std::vector<Shape*>& ob
 
     if (Utils::getClosestIntersection(r, objList, its)) {
         //Return early if more than max depth
-        if (r.depth >= max_depth) {
-            return Vector3D(0.0);
-        }
 
-        if (its.shape->getMaterial().isEmissive()) { //Handle emission since call below only calls reflected radiance and emission gets omitted
-            return its.shape->getMaterial().getEmissiveRadiance();
-        }
+        //CHECK THIS, TRY THE PREVIOUS WAY
 
-        //MIRROR
-        if (its.shape->getMaterial().hasSpecular() == true) {
-            Vector3D wr = 2 * dot(-r.d, its.normal) * its.normal + r.d;
-            Ray nr = Ray(its.itsPoint, wr, r.depth + 1, 0.0001, INFINITY); //Create ray with mirrored direction
-            return ReflectedRadiance(nr, objList, lslist);
-        }
 
-        //TRANSMISSION
-        else if (its.shape->getMaterial().hasTransmission()) {
+        //Once light is sampled by direct, just treat is as diffuse
+        //If not, the light will get sampled by both the direct and indirect light
+        //if (its.shape->getMaterial().isEmissive()) { //Handle emission since call below only calls reflected radiance and emission gets omitted
+        //    return its.shape->getMaterial().getEmissiveRadiance(); //add it as if it were phong (call the reflectedradiance(), ...)
+        //}
 
-            // Compute transmittive refraction by components
-            double ut = its.shape->getMaterial().getIndexOfRefraction();
-            Vector3D n = its.normal;
-            Vector3D wo = -r.d;
+        Vector3D rand_dir = hemispherical_sam.getSample(its.normal);
+        double pdf = 1 / (2 * M_PI);
+        Ray nr = Ray(its.itsPoint, rand_dir, r.depth + 1, 0.0001, INFINITY);
 
-            if (dot(wo, n) < 0.0) {//Less than 90�, ray is entering the sphere 
-                // Invert ratio
-                ut = 1.0 / ut;
-                n = -n; // Invert so that computations line up as if it were coming from the outside of the sphere
-            }
-
-            double rad = 1 - pow(ut, 2) * (1 - pow(dot(n, wo), 2));
-
-            // Check if reflection happens from the inside or the outside 
-
-            if (rad < 0) { // Total internal reflection, no tranmission occurs, just return specular color
-                Vector3D wr = 2 * dot(wo, n) * n - wo;
-                Ray nr = Ray(its.itsPoint, wr, r.depth + 1, 0.0001, INFINITY); //Create ray with mirrored direction
-                return ReflectedRadiance(nr, objList, lslist);
-            }
-
-            else { // Transmission occurs, get wt
-                Vector3D wt = -ut * wo + n * (ut * dot(n, wo) - sqrt(rad));
-                Ray nr = Ray(its.itsPoint, wt, r.depth + 1, 0.0001, INFINITY); //+1 as it is the second bounce of the original ray r
-                return ReflectedRadiance(nr, objList, lslist);
-            }
-        }
-
-        else {
-
-            Vector3D rand_dir = hemispherical_sam.getSample(its.normal);
-            double pdf = 1 / (2 * M_PI);
-            Ray nr = Ray(its.itsPoint, rand_dir, r.depth + 1, 0.0001, INFINITY);
-
-            Lind += (ReflectedRadiance(nr, objList, lslist) * its.shape->getMaterial().getReflectance(its.normal, -r.d, nr.d) * std::fmax(0.0, dot(rand_dir, its.normal))) / pdf;
-        }
+        Lind += (ReflectedRadiance(nr, objList, lslist) * its.shape->getMaterial().getReflectance(its.normal, -r.d, nr.d) * std::fmax(0.0, dot(rand_dir, its.normal))) / pdf;
+        
     }
     return Lind;
 }
