@@ -243,7 +243,7 @@ int main()
     Shader *hemisphericalshader = new HemisphericalDirectShader(0.3, 120);
     Shader *areadirshader = new AreaDirect(bgColor, 120, 0.3);
     Shader *pathtracer = new PathTracer(bgColor, 0.3, 5, 100);
-    Shader *neeshader = new NEEShader(bgColor, 0.3, 3, 256);
+    Shader *neeshader = new NEEShader(bgColor, 0.3, 3, 200);
 
     Shader* shader = neeshader; //Current shader to be used within main()
   
