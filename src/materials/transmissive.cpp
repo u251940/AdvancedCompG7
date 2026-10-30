@@ -15,7 +15,7 @@ Transmissive::Transmissive(double ut_arg) :
 Vector3D Transmissive::getReflectance(const Vector3D& n, const Vector3D& wo,
     const Vector3D& wi) const { // Compute f_r(n, wi, wo)
 
-    std::cout << "Warning! Calling \"Material::getIndexOfRefraction()\" for a non-transmissive material"
+    std::cout << "Warning! Calling \"Material::getReflectance()\" for a non-transmissive material"
         << std::endl;
 
     return -1;
@@ -36,7 +36,7 @@ Vector3D Transmissive::getEmissiveRadiance() const
 
 Vector3D Transmissive::getDiffuseReflectance() const
 {
-    std::cout << "Warning! Calling \"Material::getIndexOfRefraction()\" for a non-transmissive material"
+    std::cout << "Warning! Calling \"Material::getDiffuseReflectance()\" for a non-transmissive material"
         << std::endl;
 
     return -1;
