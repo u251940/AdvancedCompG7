@@ -23,7 +23,7 @@ Vector3D PathTracer::computeRadiance(const Ray& r, const std::vector<Shape*>& ob
     if (Utils::getClosestIntersection(r, objList, its)) {
 
         if (its.shape->getMaterial().hasSpecular() == 0) {
-            return its.shape->getMaterial().getEmissiveRadiance();
+            Lo += its.shape->getMaterial().getEmissiveRadiance();
         }
 
         Vector3D rand_dir = hemispherical_sam.getSample(its.normal);
