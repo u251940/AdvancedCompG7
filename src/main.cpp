@@ -55,7 +55,7 @@ void buildSceneCornellBox(Camera*& cam, Film*& film,
     Material* greenDiffuse = new Phong(Vector3D(0.2, 0.7, 0.3), Vector3D(0, 0, 0), 100);
     Material* greyDiffuse = new Phong(Vector3D(0.8, 0.8, 0.8), Vector3D(0, 0, 0), 100);
     //Material* blueGlossy_20 = new Phong(Vector3D(0.2, 0.3, 0.5), Vector3D(0.8, 0.7, 0.5), 20);
-    Material* blueGlossy_20 = new Phong(Vector3D(0.2, 0.3, 0.5), Vector3D(0.1, 0.2, 0.2), 10);
+    Material* blueGlossy_20 = new Phong(Vector3D(0.2, 0.3, 0.5), Vector3D(0.1, 0.1, 0.2), 40);
     Material* blueGlossy_80 = new Phong(Vector3D(0.2, 0.3, 0.5), Vector3D(0.8, 0.7, 0.5), 80);
     Material* cyandiffuse = new Phong(Vector3D(0.2, 0.8, 0.8), Vector3D(0, 0, 0), 100);
 
@@ -96,9 +96,9 @@ void buildSceneCornellBox(Camera*& cam, Film*& film,
 
     Matrix4x4 sphereTransform2;
     sphereTransform2 = Matrix4x4::translate(Vector3D(-1.5, -offset + 3 * radius, 4));
-    Shape* s2 = new Sphere(radius, sphereTransform2, blueGlossy_20); // Change to tranmissive later
+    Shape* s2 = new Sphere(radius, sphereTransform2, transmissive); // Change to tranmissive later
 
-    Shape* square = new Square(Vector3D(offset + 0.999, -offset - 0.2, 3.0), Vector3D(0.0, 4.0, 0.0), Vector3D(0.0, 0.0, 2.0), Vector3D(-1.0, 0.0, 0.0), blueGlossy_20); // Change to mirror later
+    Shape* square = new Square(Vector3D(offset + 0.999, -offset - 0.2, 3.0), Vector3D(0.0, 4.0, 0.0), Vector3D(0.0, 0.0, 2.0), Vector3D(-1.0, 0.0, 0.0), mirror); // Change to mirror later
 
     myScene.AddObject(s1);
     myScene.AddObject(s2);
@@ -243,7 +243,7 @@ int main()
     Shader *hemisphericalshader = new HemisphericalDirectShader(0.3, 120);
     Shader *areadirshader = new AreaDirect(bgColor, 120, 0.3);
     Shader *pathtracer = new PathTracer(bgColor, 0.3, 5, 100);
-    Shader *neeshader = new NEEShader(bgColor, 0.3, 3, 256);
+    Shader *neeshader = new NEEShader(bgColor, 3, 128);
 
     Shader* shader = neeshader; //Current shader to be used within main()
   

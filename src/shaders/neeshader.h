@@ -11,7 +11,7 @@ class NEEShader : public Shader
 {
 public:
     NEEShader();
-    NEEShader(Vector3D bgColor_, double ambient_, int max_depth_, int spp);
+    NEEShader(Vector3D bgColor_, int max_depth_, int spp);
 
 
 
@@ -37,7 +37,6 @@ public:
 
 private:
     int spp;
-    double ambient;
     int max_depth;
 };
 
