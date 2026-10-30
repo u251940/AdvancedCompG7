@@ -5,12 +5,12 @@
 #include <math.h>
 
 NEEShader::NEEShader() :
-    spp(30), ambient(0.0), max_depth(5), Shader(0.0)
+    spp(30), max_depth(5), Shader(0.0)
 {
 }
 
-NEEShader::NEEShader(Vector3D bgColor_, double ambient, int max_depth_, int spp) :
-    Shader(bgColor_), ambient(ambient), max_depth(max_depth_), spp(spp)
+NEEShader::NEEShader(Vector3D bgColor_, int max_depth_, int spp) :
+    Shader(bgColor_), max_depth(max_depth_), spp(spp)
 {
 }
 
@@ -26,7 +26,9 @@ Vector3D NEEShader::computeRadiance(const Ray& r, const std::vector<Shape*>& obj
         }
     }
 
-     Lr = ReflectedRadiance(r, objList, lslist);
+    Ray r_DIR = r;
+    r_DIR.type = Ray::DIRECT; //Set ray to direct
+    Lr = ReflectedRadiance(r, objList, lslist);
 
     return Le + Lr;
     //return bgColor;
@@ -37,7 +39,7 @@ Vector3D NEEShader::ReflectedRadiance(const Ray& r, const std::vector<Shape*>& o
     Intersection its;
     
     if (Utils::getClosestIntersection(r, objList, its)) {
-        if (r.depth >= max_depth) {
+        if (r.depth >= max_depth) { //Avoids double counting emission materials and returns when max depth
             if (its.shape->getMaterial().isEmissive()) {
                 return its.shape->getMaterial().getEmissiveRadiance();
             }
@@ -48,11 +50,64 @@ Vector3D NEEShader::ReflectedRadiance(const Ray& r, const std::vector<Shape*>& o
     }
 
     //NOISE CAUSED DUE TO SHARP SPECULAR
-    // We need some other methods like important sampling
+    // We need some other methods like important sampling (out of scope)
 
-    Vector3D Ldir = DirectRadiance(r, objList, lslist);
-    Vector3D Lind = IndirectRadiance(r, objList, lslist);
-    return Ldir + Lind;
+    // MIRROR 
+    if (Utils::getClosestIntersection(r, objList, its) and r.type == Ray::DIRECT) {
+        if (its.shape->getMaterial().hasSpecular()) {
+
+            Vector3D wr = 2 * dot(-r.d, its.normal) * its.normal + r.d;
+            Ray nr = Ray(its.itsPoint, wr, r.depth + 1, 0.0001, INFINITY); //Create ray with mirrored direction
+            nr.type = Ray::DIRECT;
+
+            
+            return ReflectedRadiance(nr, objList, lslist);
+
+        }
+
+        // TRANSMISSION
+        else if (its.shape->getMaterial().hasTransmission()) {
+
+            // Compute transmittive refraction by components
+            double ut = its.shape->getMaterial().getIndexOfRefraction();
+            Vector3D n = its.normal;
+            Vector3D wo = -r.d;
+
+            if (dot(wo, n) < 0.0) {//Less than 90�, ray is entering the sphere 
+                // Invert ratio
+                ut = 1.0 / ut;
+                n = -n; // Invert so that computations line up as if it were coming from the outside of the sphere
+            }
+
+            double rad = 1 - pow(ut, 2) * (1 - pow(dot(n, wo), 2));
+
+            // Check if reflection happens from the inside or the outside 
+
+            if (rad < 0) { // Total internal reflection, no tranmission occurs, just return specular color
+                Vector3D wr = 2 * dot(wo, n) * n - wo;
+                Ray nr = Ray(its.itsPoint, wr, r.depth + 1, 0.0001, INFINITY); //Create ray with mirrored direction
+                nr.type = Ray::INDIRECT;
+                return ReflectedRadiance(nr, objList, lslist);
+            }
+
+            else { // Transmission occurs, get wt
+                Vector3D wt = -ut * wo + n * (ut * dot(n, wo) - sqrt(rad));
+                Ray nr = Ray(its.itsPoint, wt, r.depth + 1, 0.0001, INFINITY); //+1 as it is the second bounce of the original ray r
+                nr.type = Ray::INDIRECT;
+                return ReflectedRadiance(nr, objList, lslist);
+            }
+        }
+    }
+
+
+    if (Utils::getClosestIntersection(r, objList, its)) {
+        if (its.shape->getMaterial().hasSpecular() == false and its.shape->getMaterial().hasTransmission() == false) {
+            Vector3D Ldir = DirectRadiance(r, objList, lslist);
+            Vector3D Lind = IndirectRadiance(r, objList, lslist);
+            return Ldir + Lind;
+        }
+    }
+
 }
 
 Vector3D NEEShader::DirectRadiance(const Ray& r, const std::vector<Shape*>& objList, const std::vector<LightSource*>& lslist) const {
@@ -70,6 +125,7 @@ Vector3D NEEShader::DirectRadiance(const Ray& r, const std::vector<Shape*>& objL
             Vector3D y = lslist.at(i)->sampleLightPosition();
             Vector3D wi = (y - its.itsPoint).normalized();
             Ray sha(its.itsPoint, wi, r.depth + 1, 0.0001, (y - its.itsPoint).length());
+            sha.type = Ray::DIRECT;
             Intersection sha_i;
 
             if (Utils::hasIntersection(sha, objList) == 0) { //Same as visibility term
@@ -109,9 +165,12 @@ Vector3D NEEShader::IndirectRadiance(const Ray& r, const std::vector<Shape*>& ob
         //    return its.shape->getMaterial().getEmissiveRadiance(); //add it as if it were phong (call the reflectedradiance(), ...)
         //}
 
+        //Before sampling, check if material is transmissive and previous ray is indirect
+
         Vector3D rand_dir = hemispherical_sam.getSample(its.normal);
         double pdf = 1 / (2 * M_PI);
         Ray nr = Ray(its.itsPoint, rand_dir, r.depth + 1, 0.0001, INFINITY);
+        nr.type = Ray::INDIRECT; //Set ray as indirect
 
         Lind += (ReflectedRadiance(nr, objList, lslist) * its.shape->getMaterial().getReflectance(its.normal, -r.d, nr.d) * std::fmax(0.0, dot(rand_dir, its.normal))) / pdf;
         
