@@ -100,7 +100,7 @@ Vector3D NEEShader::ReflectedRadiance(const Ray& r, const std::vector<Shape*>& o
     }
 
 
-    if (Utils::getClosestIntersection(r, objList, its)) {
+    else if (Utils::getClosestIntersection(r, objList, its)) {
         if (its.shape->getMaterial().hasSpecular() == false and its.shape->getMaterial().hasTransmission() == false) {
             Vector3D Ldir = DirectRadiance(r, objList, lslist);
             Vector3D Lind = IndirectRadiance(r, objList, lslist);

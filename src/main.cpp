@@ -245,7 +245,7 @@ int main()
     Shader *pathtracer = new PathTracer(bgColor, 0.3, 5, 100);
     Shader *neeshader = new NEEShader(bgColor, 3, 128);
 
-    Shader* shader = neeshader; //Current shader to be used within main()
+    Shader* shader = pathtracer; //Current shader to be used within main()
   
 
     // Build the scene---------------------------------------------------------
