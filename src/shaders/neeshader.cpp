@@ -27,7 +27,7 @@ Vector3D NEEShader::computeRadiance(const Ray& r, const std::vector<Shape*>& obj
     }
 
     Ray r_DIR = r;
-    r_DIR.type = Ray::DIRECT; //Set ray to direct
+    //r_DIR.type = Ray::DIRECT; //Set ray to direct
     Lr = ReflectedRadiance(r, objList, lslist);
 
     return Le + Lr;
@@ -53,15 +53,12 @@ Vector3D NEEShader::ReflectedRadiance(const Ray& r, const std::vector<Shape*>& o
     // We need some other methods like important sampling (out of scope)
 
     // MIRROR 
-    if (Utils::getClosestIntersection(r, objList, its) and r.type == Ray::DIRECT) {
+    if (Utils::getClosestIntersection(r, objList, its)) {
         if (its.shape->getMaterial().hasSpecular()) {
 
             Vector3D wr = 2 * dot(-r.d, its.normal) * its.normal + r.d;
             Ray nr = Ray(its.itsPoint, wr, r.depth + 1, 0.0001, INFINITY); //Create ray with mirrored direction
-            nr.type = Ray::DIRECT;
-
-            
-            return ReflectedRadiance(nr, objList, lslist);
+            return computeRadiance(nr, objList, lslist);
 
         }
 
@@ -87,27 +84,23 @@ Vector3D NEEShader::ReflectedRadiance(const Ray& r, const std::vector<Shape*>& o
                 Vector3D wr = 2 * dot(wo, n) * n - wo;
                 Ray nr = Ray(its.itsPoint, wr, r.depth + 1, 0.0001, INFINITY); //Create ray with mirrored direction
                 nr.type = Ray::INDIRECT;
-                return ReflectedRadiance(nr, objList, lslist);
+                return computeRadiance(nr, objList, lslist);
             }
 
             else { // Transmission occurs, get wt
                 Vector3D wt = -ut * wo + n * (ut * dot(n, wo) - sqrt(rad));
                 Ray nr = Ray(its.itsPoint, wt, r.depth + 1, 0.0001, INFINITY); //+1 as it is the second bounce of the original ray r
                 nr.type = Ray::INDIRECT;
-                return ReflectedRadiance(nr, objList, lslist);
+                return computeRadiance(nr, objList, lslist);
             }
         }
-    }
 
-
-    else if (Utils::getClosestIntersection(r, objList, its)) {
-        if (its.shape->getMaterial().hasSpecular() == false and its.shape->getMaterial().hasTransmission() == false) {
+        else {
             Vector3D Ldir = DirectRadiance(r, objList, lslist);
             Vector3D Lind = IndirectRadiance(r, objList, lslist);
             return Ldir + Lind;
         }
     }
-
 }
 
 Vector3D NEEShader::DirectRadiance(const Ray& r, const std::vector<Shape*>& objList, const std::vector<LightSource*>& lslist) const {
